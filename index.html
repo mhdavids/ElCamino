@@ -24,9 +24,9 @@
                 <!-- Signed Out State -->
                 <div id="auth-signed-out" class="auth-section">
                     <button id="google-sign-in-btn" class="menu-btn google-btn">
-                        <span class="google-icon">G</span> Sign in with Google
+                        <span class="google-icon">G</span> Iniciar sesión con Google
                     </button>
-                    <p class="auth-hint">Use your @montgomerybell.edu account</p>
+                    <p class="auth-hint">Usa tu cuenta @montgomerybell.edu</p>
                 </div>
                 <!-- Signed In State -->
                 <div id="auth-signed-in" class="auth-section hidden">
@@ -37,9 +37,9 @@
                         <button id="new-game-btn" class="menu-btn">Comenzar el Viaje</button>
                         <button id="continue-btn" class="menu-btn" disabled>Continuar</button>
                     </div>
-                    <button id="sign-out-btn" class="subtle-btn">Sign Out</button>
+                    <button id="sign-out-btn" class="subtle-btn">Cerrar sesión</button>
                 </div>
-                <p class="flavor-text">Enter the Carter Building. Walk the ancient path. Master the language. Find your way home.</p>
+                <p class="flavor-text">Entra al Carter Building. Camina el sendero antiguo. Domina el idioma. Encuentra tu camino a casa.</p>
             </div>
         </div>
 
@@ -47,7 +47,7 @@
         <div id="intro-screen" class="screen">
             <div class="cutscene-content">
                 <div id="intro-text" class="story-text"></div>
-                <button id="skip-intro-btn" class="subtle-btn">Skip</button>
+                <button id="skip-intro-btn" class="subtle-btn">Saltar</button>
             </div>
         </div>
 
@@ -62,50 +62,50 @@
                     <span id="total-points">0</span> pts
                 </div>
                 <div class="sello-counter">
-                    <span id="sellos-collected">0</span>/6 Sellos Collected
+                    <span id="sellos-collected">0</span>/6 Sellos Obtenidos
                 </div>
             </div>
             <div class="camino-map">
                 <div class="map-region" data-region="saint-jean">
                     <div class="region-icon">🏔️</div>
                     <div class="region-name">Saint-Jean-Pied-de-Port</div>
-                    <div class="region-status">Unit 1: Families and Communities</div>
+                    <div class="region-status">Unidad 1: Las familias y las comunidades</div>
                     <div class="sello-indicator"></div>
                 </div>
                 <div class="map-region locked" data-region="pamplona">
                     <div class="region-icon">🐂</div>
                     <div class="region-name">Pamplona</div>
-                    <div class="region-status">Unit 2: Personal and Public Identities</div>
+                    <div class="region-status">Unidad 2: Las identidades personales y públicas</div>
                     <div class="sello-indicator"></div>
                 </div>
                 <div class="map-region locked" data-region="burgos">
                     <div class="region-icon">⛪</div>
                     <div class="region-name">Burgos</div>
-                    <div class="region-status">Unit 3: Beauty and Aesthetics</div>
+                    <div class="region-status">Unidad 3: La belleza y la estética</div>
                     <div class="sello-indicator"></div>
                 </div>
                 <div class="map-region locked" data-region="leon">
                     <div class="region-icon">🦁</div>
                     <div class="region-name">León</div>
-                    <div class="region-status">Unit 4: Science and Technology</div>
+                    <div class="region-status">Unidad 4: La ciencia y la tecnología</div>
                     <div class="sello-indicator"></div>
                 </div>
                 <div class="map-region locked" data-region="ponferrada">
                     <div class="region-icon">🏰</div>
                     <div class="region-name">Ponferrada</div>
-                    <div class="region-status">Unit 5: Contemporary Life</div>
+                    <div class="region-status">Unidad 5: La vida contemporánea</div>
                     <div class="sello-indicator"></div>
                 </div>
                 <div class="map-region locked" data-region="santiago">
                     <div class="region-icon">🐚</div>
                     <div class="region-name">Santiago de Compostela</div>
-                    <div class="region-status">Unit 6: Global Challenges</div>
+                    <div class="region-status">Unidad 6: Los desafíos mundiales</div>
                     <div class="sello-indicator"></div>
                 </div>
             </div>
             <div class="map-footer">
-                <button id="view-leaderboard-btn" class="menu-btn secondary">Leaderboard</button>
-                <button id="return-home-btn" class="menu-btn hidden">Return to Carter Building</button>
+                <button id="view-leaderboard-btn" class="menu-btn secondary">Tabla de Clasificación</button>
+                <button id="return-home-btn" class="menu-btn hidden">Volver al Carter Building</button>
             </div>
         </div>
 
@@ -115,7 +115,7 @@
                 <button id="back-to-map-btn" class="nav-btn">← El Camino</button>
                 <h2 id="region-title"></h2>
                 <div class="region-progress">
-                    <span id="topics-mastered">0</span>/<span id="topics-total">0</span> Topics Mastered
+                    <span id="topics-mastered">0</span>/<span id="topics-total">0</span> Temas Dominados
                 </div>
             </div>
             <div id="region-description" class="region-intro"></div>
@@ -125,22 +125,22 @@
         <!-- Lesson Screen -->
         <div id="lesson-screen" class="screen">
             <div class="lesson-header">
-                <button id="back-to-region-btn" class="nav-btn">← Back</button>
+                <button id="back-to-region-btn" class="nav-btn">← Volver</button>
                 <h2 id="lesson-title"></h2>
             </div>
             <div id="lesson-content" class="lesson-body"></div>
             <div class="lesson-footer">
-                <button id="start-practice-btn" class="menu-btn">Prove Your Mastery</button>
+                <button id="start-practice-btn" class="menu-btn">Demostrar Dominio</button>
             </div>
         </div>
 
         <!-- Puzzle Screen -->
         <div id="puzzle-screen" class="screen">
             <div class="puzzle-header">
-                <button id="back-to-lesson-btn" class="nav-btn">← Lesson</button>
+                <button id="back-to-lesson-btn" class="nav-btn">← Lección</button>
                 <h2 id="puzzle-topic-title"></h2>
                 <div class="mastery-tracker">
-                    <span>Streak: </span>
+                    <span>Racha: </span>
                     <div id="streak-dots" class="streak-container"></div>
                 </div>
                 <div class="points-earned" id="points-earned-display"></div>
@@ -150,13 +150,13 @@
                 <div id="puzzle-choices" class="puzzle-options"></div>
                 <div id="puzzle-input-area" class="puzzle-input hidden">
                     <input type="text" id="text-answer" placeholder="Escribe tu respuesta">
-                    <button id="submit-text-btn" class="submit-btn">Submit</button>
+                    <button id="submit-text-btn" class="submit-btn">Enviar</button>
                 </div>
             </div>
             <div id="puzzle-feedback" class="feedback-area hidden">
                 <div id="feedback-result"></div>
                 <div id="feedback-explanation"></div>
-                <button id="next-puzzle-btn" class="menu-btn">Continue</button>
+                <button id="next-puzzle-btn" class="menu-btn">Continuar</button>
             </div>
         </div>
 
@@ -176,42 +176,42 @@
             <div class="victory-content">
                 <h1>¡Buen Camino!</h1>
                 <div class="portal-animation"></div>
-                <p class="victory-text">You have completed El Camino de Santiago, mastering the Spanish language along the ancient pilgrimage route. The doors of the Carter Building reappear before you, and you step through, forever changed by your journey.</p>
+                <p class="victory-text">Has completado El Camino de Santiago, dominando el español a lo largo de la antigua ruta de peregrinación. Las puertas del Carter Building reaparecen ante ti, y las atraviesas, transformado para siempre por tu viaje.</p>
                 <p class="completion-stats">
-                    <span id="total-problems-solved">0</span> problems solved<br>
-                    <span id="total-topics-mastered">0</span> topics mastered<br>
-                    <span id="victory-total-points">0</span> total points
+                    <span id="total-problems-solved">0</span> problemas resueltos<br>
+                    <span id="total-topics-mastered">0</span> temas dominados<br>
+                    <span id="victory-total-points">0</span> puntos totales
                 </p>
-                <button id="submit-score-btn" class="menu-btn">Submit to Leaderboard</button>
-                <button id="credits-btn" class="menu-btn secondary">View Journey</button>
+                <button id="submit-score-btn" class="menu-btn">Enviar a la Tabla</button>
+                <button id="credits-btn" class="menu-btn secondary">Ver el Viaje</button>
             </div>
         </div>
 
         <!-- Leaderboard Screen -->
         <div id="leaderboard-screen" class="screen">
             <div class="leaderboard-header">
-                <button id="back-from-leaderboard" class="nav-btn">← Back</button>
-                <h2>El Camino Leaderboard</h2>
+                <button id="back-from-leaderboard" class="nav-btn">← Volver</button>
+                <h2>Tabla de Clasificación</h2>
             </div>
             <div id="leaderboard-list" class="leaderboard-container">
-                <div class="leaderboard-loading">Loading scores...</div>
+                <div class="leaderboard-loading">Cargando puntuaciones...</div>
             </div>
             <div class="leaderboard-footer">
-                <div class="your-score">Your score: <span id="leaderboard-your-score">0</span> pts</div>
-                <button id="leaderboard-submit-btn" class="menu-btn">Submit Your Score</button>
+                <div class="your-score">Tu puntuación: <span id="leaderboard-your-score">0</span> pts</div>
+                <button id="leaderboard-submit-btn" class="menu-btn">Enviar Tu Puntuación</button>
             </div>
         </div>
 
         <!-- Name Entry Modal -->
         <div id="name-modal" class="modal hidden">
             <div class="modal-content">
-                <h3>Enter Your Name</h3>
-                <p class="modal-subtitle">Your name will appear on the school leaderboard</p>
-                <input type="text" id="player-name-input" maxlength="15" placeholder="Your name">
+                <h3>Ingresa Tu Nombre</h3>
+                <p class="modal-subtitle">Tu nombre aparecerá en la tabla de clasificación</p>
+                <input type="text" id="player-name-input" maxlength="15" placeholder="Tu nombre">
                 <p id="name-error" class="error-text hidden"></p>
                 <div class="modal-buttons">
-                    <button id="cancel-name-btn" class="menu-btn secondary">Cancel</button>
-                    <button id="submit-name-btn" class="menu-btn">Submit Score</button>
+                    <button id="cancel-name-btn" class="menu-btn secondary">Cancelar</button>
+                    <button id="submit-name-btn" class="menu-btn">Enviar Puntuación</button>
                 </div>
             </div>
         </div>
