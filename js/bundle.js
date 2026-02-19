@@ -849,7 +849,7 @@ let puzzleQueue = [];
 
 const introStory = [
     "It's just another Tuesday at Montgomery Bell Academy...",
-    "You push open the heavy wooden doors of the Carter Building, heading to Spanish class.",
+    "You tap your student ID against the reader and pull open the heavy metal doors of the Carter Building, heading to Spanish class.",
     "But something feels different. The hallway stretches longer than usual, the fluorescent lights flickering.",
     "You take another step—and the ground shifts beneath your feet.",
     "When you open your eyes, you're standing on a cobblestone path. Mountains rise in the distance.",
