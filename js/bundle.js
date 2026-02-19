@@ -4,6 +4,250 @@
  */
 
 // ============================================
+// FIREBASE CONFIGURATION
+// ============================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB-LVIUaDV12XX4nbWEdz6LxDSeawBzKU8",
+    authDomain: "the-hill-leaderboard.firebaseapp.com",
+    databaseURL: "https://the-hill-leaderboard-default-rtdb.firebaseio.com",
+    projectId: "the-hill-leaderboard",
+    storageBucket: "the-hill-leaderboard.appspot.com",
+    messagingSenderId: "1098765432",
+    appId: "1:1098765432:web:elcamino"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+// ============================================
+// AUTH MODULE
+// ============================================
+
+const Auth = {
+    currentUser: null,
+    allowedDomain: 'montgomerybell.edu',
+
+    init() {
+        // Listen for auth state changes
+        firebase.auth().onAuthStateChanged((user) => {
+            this.currentUser = user;
+            this.updateUI(user);
+        });
+
+        // Set up event listeners
+        const signInBtn = document.getElementById('google-sign-in-btn');
+        const signOutBtn = document.getElementById('sign-out-btn');
+
+        if (signInBtn) {
+            signInBtn.addEventListener('click', () => this.signInWithGoogle());
+        }
+        if (signOutBtn) {
+            signOutBtn.addEventListener('click', () => this.signOut());
+        }
+    },
+
+    async signInWithGoogle() {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({
+            hd: this.allowedDomain // Restrict to MBA domain
+        });
+
+        try {
+            const result = await firebase.auth().signInWithPopup(provider);
+            const user = result.user;
+
+            // Verify email domain
+            if (!user.email.endsWith('@' + this.allowedDomain)) {
+                await this.signOut();
+                alert('Please sign in with your @montgomerybell.edu account.');
+                return null;
+            }
+
+            console.log('Signed in as:', user.displayName);
+            return user;
+        } catch (error) {
+            console.error('Sign-in error:', error);
+            if (error.code !== 'auth/popup-closed-by-user') {
+                alert('Sign-in failed. Please use your @montgomerybell.edu account.');
+            }
+            return null;
+        }
+    },
+
+    async signOut() {
+        try {
+            await firebase.auth().signOut();
+            console.log('Signed out');
+        } catch (error) {
+            console.error('Sign-out error:', error);
+        }
+    },
+
+    updateUI(user) {
+        const signedOutSection = document.getElementById('auth-signed-out');
+        const signedInSection = document.getElementById('auth-signed-in');
+        const userDisplayName = document.getElementById('user-display-name');
+        const mapUserName = document.getElementById('map-user-name');
+
+        if (user) {
+            // User is signed in
+            if (signedOutSection) signedOutSection.classList.add('hidden');
+            if (signedInSection) signedInSection.classList.remove('hidden');
+
+            // Extract first name from display name
+            const firstName = user.displayName ? user.displayName.split(' ')[0] : 'Peregrino';
+            if (userDisplayName) userDisplayName.textContent = firstName;
+            if (mapUserName) mapUserName.textContent = firstName;
+        } else {
+            // User is signed out
+            if (signedOutSection) signedOutSection.classList.remove('hidden');
+            if (signedInSection) signedInSection.classList.add('hidden');
+            if (userDisplayName) userDisplayName.textContent = 'Peregrino';
+            if (mapUserName) mapUserName.textContent = 'Peregrino';
+        }
+    },
+
+    getUser() {
+        return this.currentUser;
+    },
+
+    isSignedIn() {
+        return this.currentUser !== null;
+    },
+
+    getUserId() {
+        return this.currentUser ? this.currentUser.uid : null;
+    },
+
+    getUserName() {
+        if (!this.currentUser) return 'Peregrino';
+        return this.currentUser.displayName ? this.currentUser.displayName.split(' ')[0] : 'Peregrino';
+    }
+};
+
+// ============================================
+// LEADERBOARD MODULE
+// ============================================
+
+const Leaderboard = {
+    dbRef: null,
+
+    init() {
+        this.dbRef = firebase.database().ref('elcamino-leaderboard');
+        this.setupEventListeners();
+    },
+
+    setupEventListeners() {
+        const submitScoreBtn = document.getElementById('submit-score-btn');
+        const leaderboardSubmitBtn = document.getElementById('leaderboard-submit-btn');
+
+        if (submitScoreBtn) {
+            submitScoreBtn.addEventListener('click', () => this.submitScore());
+        }
+        if (leaderboardSubmitBtn) {
+            leaderboardSubmitBtn.addEventListener('click', () => this.submitScore());
+        }
+    },
+
+    async loadLeaderboard() {
+        const listContainer = document.getElementById('leaderboard-list');
+        const yourScoreEl = document.getElementById('leaderboard-your-score');
+
+        if (yourScoreEl) {
+            yourScoreEl.textContent = Game.getPoints();
+        }
+
+        if (!listContainer) return;
+
+        listContainer.innerHTML = '<div class="leaderboard-loading">Loading scores...</div>';
+
+        try {
+            const snapshot = await this.dbRef.orderByChild('score').limitToLast(20).once('value');
+            const entries = [];
+
+            snapshot.forEach((child) => {
+                entries.push({ key: child.key, ...child.val() });
+            });
+
+            // Sort by score descending
+            entries.sort((a, b) => b.score - a.score);
+
+            if (entries.length === 0) {
+                listContainer.innerHTML = '<div class="leaderboard-empty">No scores yet. Be the first!</div>';
+                return;
+            }
+
+            listContainer.innerHTML = entries.map((entry, index) => `
+                <div class="leaderboard-entry ${Auth.getUserId() === entry.userId ? 'your-entry' : ''}">
+                    <span class="leaderboard-rank">${index + 1}</span>
+                    <span class="leaderboard-name">${this.escapeHtml(entry.name)}</span>
+                    <span class="leaderboard-points">${entry.score} pts</span>
+                </div>
+            `).join('');
+
+        } catch (error) {
+            console.error('Failed to load leaderboard:', error);
+            listContainer.innerHTML = '<div class="leaderboard-error">Failed to load scores</div>';
+        }
+    },
+
+    async submitScore() {
+        if (!Auth.isSignedIn()) {
+            alert('Please sign in to submit your score.');
+            return;
+        }
+
+        const score = Game.getPoints();
+        const userId = Auth.getUserId();
+        const name = Auth.getUserName();
+
+        try {
+            // Check if user already has a score
+            const existingSnapshot = await this.dbRef.orderByChild('userId').equalTo(userId).once('value');
+
+            if (existingSnapshot.exists()) {
+                // Update existing score if new one is higher
+                let updated = false;
+                existingSnapshot.forEach((child) => {
+                    if (score > child.val().score) {
+                        child.ref.update({ score, name, timestamp: Date.now() });
+                        updated = true;
+                    }
+                });
+                if (updated) {
+                    alert('Score updated!');
+                } else {
+                    alert('Your previous score was higher.');
+                }
+            } else {
+                // Add new score
+                await this.dbRef.push({
+                    userId,
+                    name,
+                    score,
+                    timestamp: Date.now()
+                });
+                alert('Score submitted!');
+            }
+
+            // Reload leaderboard
+            this.loadLeaderboard();
+
+        } catch (error) {
+            console.error('Failed to submit score:', error);
+            alert('Failed to submit score. Please try again.');
+        }
+    },
+
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+};
+
+// ============================================
 // GAME ENGINE - game.js
 // ============================================
 
@@ -991,14 +1235,26 @@ const UI = {
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log('El Camino - MBA AP Spanish Language Adventure - Initializing...');
+
+    // Initialize Firebase modules
+    Auth.init();
+    Leaderboard.init();
+
+    // Initialize game
     Game.initGame();
     UI.init();
     UI.showScreen('title-screen');
+
+    // Load leaderboard when viewing it
+    document.getElementById('view-leaderboard-btn').addEventListener('click', () => {
+        Leaderboard.loadLeaderboard();
+    });
+
     console.log('Game initialized! ¡Buen Camino!');
 
     // Debug tools
     window.ElCaminoDebug = {
-        Game, UI, Locations, Lessons, Puzzles,
+        Game, UI, Locations, Lessons, Puzzles, Auth, Leaderboard,
         resetGame: () => { Game.clearSave(); location.reload(); },
         getState: () => Game.getState(),
         grantAllSellos: () => {
