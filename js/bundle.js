@@ -1374,6 +1374,99 @@ const UI = {
 };
 
 // ============================================
+// SEÑOR PAOLICCHI AVATAR
+// ============================================
+const SenorPaolicchi = (function() {
+    let bubbleTimeout = null;
+    let isOpen = false;
+
+    const phrases = [
+        "La vida es dura.",
+        "El camino no es fácil, pero vale la pena.",
+        "Así es la vida.",
+        "No hay atajo en el aprendizaje.",
+        "El que no arriesga, no gana... pero a veces igual pierde.",
+        "La vida te pone a prueba todos los días.",
+        "Hay días buenos y días malos. Hoy es un día.",
+        "El sufrimiento construye el carácter.",
+        "Nada en la vida es gratis.",
+        "A veces las cosas son difíciles. Eso es todo.",
+        "La excelencia tiene un precio.",
+        "El mundo no te espera.",
+        "Sin esfuerzo, no hay progreso.",
+        "La paciencia es la madre de todas las virtudes... y cuesta mucho.",
+        "Más vale tarde que nunca, pero más vale nunca tarde.",
+    ];
+
+    function getRandomPhrase() {
+        return phrases[Math.floor(Math.random() * phrases.length)];
+    }
+
+    function showBubble() {
+        const bubble = document.getElementById('paolicchi-bubble');
+        const avatar = document.getElementById('senor-paolicchi-avatar');
+        if (!bubble || !avatar) return;
+
+        bubble.textContent = getRandomPhrase();
+        bubble.classList.add('visible');
+        avatar.classList.add('paolicchi-talking');
+
+        setTimeout(function() {
+            avatar.classList.remove('paolicchi-talking');
+        }, 1200);
+
+        clearTimeout(bubbleTimeout);
+        bubbleTimeout = setTimeout(function() {
+            hideBubble();
+        }, 7000);
+
+        isOpen = true;
+    }
+
+    function hideBubble() {
+        const bubble = document.getElementById('paolicchi-bubble');
+        if (bubble) bubble.classList.remove('visible');
+        isOpen = false;
+    }
+
+    function show() {
+        const avatar = document.getElementById('senor-paolicchi-avatar');
+        if (avatar) avatar.classList.add('paolicchi-visible');
+    }
+
+    function hide() {
+        const avatar = document.getElementById('senor-paolicchi-avatar');
+        if (avatar) {
+            avatar.classList.remove('paolicchi-visible');
+            hideBubble();
+        }
+    }
+
+    function init() {
+        const avatar = document.getElementById('senor-paolicchi-avatar');
+        if (!avatar) return;
+
+        avatar.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (isOpen) {
+                hideBubble();
+            } else {
+                showBubble();
+            }
+        });
+
+        // Click outside closes bubble
+        document.addEventListener('click', function() {
+            if (isOpen) hideBubble();
+        });
+
+        show();
+    }
+
+    return { init: init, show: show, hide: hide };
+})();
+
+// ============================================
 // INITIALIZATION
 // ============================================
 
@@ -1388,6 +1481,7 @@ document.addEventListener('DOMContentLoaded', () => {
     Game.initGame();
     UI.init();
     UI.showScreen('title-screen');
+    SenorPaolicchi.init();
 
     // Load leaderboard when viewing it
     document.getElementById('view-leaderboard-btn').addEventListener('click', () => {
@@ -1398,7 +1492,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Debug tools
     window.ElCaminoDebug = {
-        Game, UI, Locations, Lessons, Puzzles, Auth, Leaderboard,
+        Game, UI, Locations, Lessons, Puzzles, Auth, Leaderboard, SenorPaolicchi,
         resetGame: () => { Game.clearSave(); location.reload(); },
         getState: () => Game.getState(),
         grantAllSellos: () => {

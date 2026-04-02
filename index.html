@@ -217,6 +217,38 @@
         </div>
     </div>
 
+    <!-- Señor Paolicchi Avatar -->
+    <div id="senor-paolicchi-avatar">
+        <div class="paolicchi-bubble" id="paolicchi-bubble"></div>
+        <svg class="paolicchi-svg" viewBox="0 0 120 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <clipPath id="paolicchi-head-clip">
+                    <ellipse cx="60" cy="66" rx="30" ry="38"/>
+                </clipPath>
+            </defs>
+            <!-- Suit body -->
+            <rect x="10" y="118" width="100" height="67" rx="10" fill="#2c3550"/>
+            <!-- Suit lapels -->
+            <polygon points="60,118 40,132 40,162 60,148" fill="#1e2840"/>
+            <polygon points="60,118 80,132 80,162 60,148" fill="#1e2840"/>
+            <!-- White dress shirt -->
+            <rect x="53" y="118" width="14" height="46" fill="#f0ebe6"/>
+            <!-- Cardinal red tie -->
+            <polygon points="57,120 63,120 66,155 60,163 54,155" fill="#A30046"/>
+            <line x1="59" y1="122" x2="57" y2="150" stroke="#6d002e" stroke-width="0.8" opacity="0.7"/>
+            <line x1="61" y1="125" x2="62" y2="148" stroke="#6d002e" stroke-width="0.8" opacity="0.7"/>
+            <!-- Collar -->
+            <polygon points="60,115 48,125 57,125" fill="#f0ebe6"/>
+            <polygon points="60,115 72,125 63,125" fill="#f0ebe6"/>
+            <!-- Neck -->
+            <rect x="50" y="100" width="20" height="20" rx="4" fill="#c8a07a"/>
+            <!-- Photo head clipped to oval -->
+            <image href="Senor Paolicchi.jpg" x="4" y="0" width="112" height="130"
+                   clip-path="url(#paolicchi-head-clip)" preserveAspectRatio="xMidYMin slice"/>
+        </svg>
+        <div class="paolicchi-nameplate">Señor Paolicchi</div>
+    </div>
+
     <!-- Audio elements (optional, files not included) -->
     <audio id="ambient-audio" loop></audio>
     <audio id="sfx-correct"></audio>
